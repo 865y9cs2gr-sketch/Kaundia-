@@ -1,0 +1,125 @@
+<resources>
+    <string name="app_name">আমাদের ইউনিয়ন</string>
+    <string name="app_tagline">জনগণের কথা, এলাকার উন্নয়ন</string>
+    <string name="platform_badge">নাগরিক মতামত প্ল্যাটফর্ম</string>
+    <string name="hero_title">আপনার এলাকার সমস্যা জানান</string>
+    <string name="hero_subtitle">রাস্তা, পানি, পরিচ্ছন্নতা, শিক্ষা বা নাগরিক সেবা—এলাকার সমস্যা ও পরামর্শ লিখে জমা দিন। রিয়েল-টাইমে অগ্রগতি ট্র্যাক করতে পারবেন।</string>
+    <string name="cta_submit_issue">সমস্যা জমা দিন</string>
+    <string name="privacy_card_title">আপনার পরিচয় আপনার সিদ্ধান্ত</string>
+    <string name="privacy_card_subtitle">নাম-ফোন নম্বরসহ অথবা পরিচয় গোপন রেখে সুরক্ষিতভাবে অভিযোগ জমা দিন।</string>
+    <string name="cta_check_status">অভিযোগের অবস্থা দেখুন</string>
+
+    <string name="auth_welcome_title">সুরক্ষিতভাবে সাইন ইন করুন</string>
+    <string name="auth_welcome_subtitle">অভিযোগ জমা দিতে, নিজের অভিযোগের অগ্রগতি দেখতে ও অ্যাকাউন্ট সুরক্ষিত রাখতে Google দিয়ে সাইন ইন করুন।</string>
+    <string name="auth_benefit_cloud">ক্লাউড সার্ভারে নিরাপদ ও স্থায়ী সংরক্ষণ</string>
+    <string name="auth_benefit_privacy">প্রতিটি অভিযোগ শুধু আপনি ও অনুমোদিত অ্যাডমিন দেখতে পারবেন</string>
+    <string name="auth_benefit_track">ট্র্যাকিং নম্বর দিয়ে রিয়েল-টাইম স্ট্যাটাস আপডেট</string>
+    <string name="auth_google_button">Google দিয়ে সাইন ইন করুন</string>
+    <string name="auth_signing_in">যাচাই করা হচ্ছে…</string>
+    <string name="auth_security_note">আপনার তথ্য নিরাপদ সার্ভারে এনক্রিপ্টেড ও অ্যাক্সেস-কন্ট্রোলড হিসেবে সংরক্ষিত থাকে।</string>
+
+    <string name="nav_home">হোম</string>
+    <string name="nav_submit">জমা দিন</string>
+    <string name="nav_track">খুঁজুন</string>
+    <string name="nav_admin">অ্যাডমিন</string>
+    <string name="nav_my_complaints">আমার অভিযোগ</string>
+
+    <string name="stat_total">মোট অভিযোগ</string>
+    <string name="stat_review">পর্যালোচনাধীন</string>
+    <string name="stat_action">ব্যবস্থা নেওয়া হচ্ছে</string>
+    <string name="stat_done">সমাধান হয়েছে</string>
+
+    <string name="section_categories">সাধারণ সমস্যা বিভাগ</string>
+    <string name="section_recent">সাম্প্রতিক জমা</string>
+    <string name="see_all">সব দেখুন</string>
+    <string name="footer_disclaimer">আমাদের ইউনিয়ন · নাগরিক মতামত সেবা · এটি কোনো সরকারি ওয়েবসাইট নয়</string>
+
+    <string name="submit_title">নতুন সমস্যা জমা দিন</string>
+    <string name="submit_subtitle">যতটা সম্ভব নির্দিষ্ট জায়গা ও সমস্যার বিবরণ দিন।</string>
+    <string name="label_ward">ওয়ার্ড</string>
+    <string name="hint_ward">ওয়ার্ড নির্বাচন করুন</string>
+    <string name="label_village">গ্রাম/এলাকা</string>
+    <string name="hint_village">গ্রামের নাম লিখুন</string>
+    <string name="label_category">সমস্যার ধরন</string>
+    <string name="hint_category">বিভাগ নির্বাচন করুন</string>
+    <string name="label_details">সমস্যার বিবরণ</string>
+    <string name="hint_details">সমস্যাটি কোথায়, কী ঘটছে এবং কখন থেকে—লিখুন</string>
+    <string name="label_identity">পরিচয় প্রদর্শন</string>
+    <string name="identity_named">নাম ও ফোন নম্বরসহ</string>
+    <string name="identity_anonymous">পরিচয় গোপন রেখে</string>
+    <string name="label_name">নাম</string>
+    <string name="hint_name">আপনার নাম</string>
+    <string name="label_phone">ফোন নম্বর</string>
+    <string name="hint_phone">০১XXXXXXXXX</string>
+    <string name="submit_privacy_notice">গোপনীয়তা সুরক্ষা: আপনার অভিযোগটি ক্লাউড সার্ভারে সংরক্ষিত হবে। পরিচয় গোপন রাখলে নাম ও ফোন নম্বর সংরক্ষণ করা হবে না, এবং অন্য কোনো নাগরিক আপনার অভিযোগ দেখতে পারবেন না।</string>
+    <string name="submit_consent">আমি নিশ্চিত করছি যে প্রদত্ত তথ্য সঠিক এবং এটি আমাদের ইউনিয়ন সার্ভারে সংরক্ষিত হবে।</string>
+    <string name="btn_submit_complaint">অভিযোগ জমা দিন</string>
+    <string name="btn_submitting">জমা হচ্ছে…</string>
+    <string name="submit_success_title">অভিযোগ সফলভাবে জমা হয়েছে</string>
+    <string name="submit_success_body">অভিযোগটি ক্লাউড সার্ভারে সংরক্ষিত হয়েছে। ভবিষ্যতে অগ্রগতি দেখতে নিচের ট্র্যাকিং নম্বরটি সংরক্ষণ করুন।</string>
+    <string name="btn_copy_id">নম্বর কপি করুন</string>
+    <string name="btn_track_now">অবস্থা দেখুন</string>
+    <string name="btn_submit_another">আরেকটি সমস্যা জানান</string>
+
+    <string name="track_title">অভিযোগ খুঁজুন</string>
+    <string name="track_subtitle">জমা দেওয়ার পর পাওয়া ট্র্যাকিং নম্বর লিখুন।</string>
+    <string name="label_track_id">ট্র্যাকিং নম্বর</string>
+    <string name="hint_track_id">যেমন AU-123456</string>
+    <string name="btn_search">খুঁজুন</string>
+    <string name="recent_ids_label">সাম্প্রতিক নম্বর</string>
+    <string name="track_empty_title">অভিযোগ পাওয়া যায়নি</string>
+    <string name="track_empty_body">আপনার অ্যাকাউন্টে এই নম্বরের কোনো অভিযোগ পাওয়া যায়নি। নম্বরটি যাচাই করে আবার চেষ্টা করুন।</string>
+    <string name="track_prompt_title">ট্র্যাকিং নম্বর দিয়ে খুঁজুন</string>
+    <string name="track_prompt_body">আপনার জমা দেওয়া অভিযোগের বর্তমান অবস্থা ও অগ্রগতির ধাপ দেখতে এখানে AU-XXXXXX নম্বরটি লিখুন।</string>
+    <string name="timeline_title">অগ্রগতির ধাপ</string>
+    <string name="btn_share_summary">সারাংশ শেয়ার</string>
+
+    <string name="admin_title">অ্যাডমিন প্যানেল</string>
+    <string name="my_complaints_title">আমার অভিযোগসমূহ</string>
+    <string name="admin_badge">অ্যাডমিন</string>
+    <string name="cloud_synced_badge">ক্লাউড সিঙ্কড</string>
+    <string name="admin_access_notice">আপনি যাচাইকৃত অ্যাডমিন হিসেবে লগইন আছেন। এখান থেকে সকল নাগরিকের অভিযোগ পর্যালোচনা ও স্ট্যাটাস আপডেট করতে পারবেন।</string>
+    <string name="citizen_privacy_notice">এখানে শুধু আপনার অ্যাকাউন্ট থেকে জমা দেওয়া অভিযোগগুলো দেখানো হচ্ছে। পর্যালোচনাধীন থাকা অবস্থায় বিবরণ সম্পাদনা করতে পারবেন।</string>
+    <string name="filter_all">সব</string>
+    <string name="search_complaints_hint">নম্বর, গ্রাম বা বিবরণ খুঁজুন</string>
+    <string name="admin_empty_title">কোনো অভিযোগ জমা হয়নি</string>
+    <string name="admin_empty_body">এখনো কোনো অভিযোগ সার্ভারে জমা হয়নি। সমস্যা জানান ট্যাব থেকে নতুন অভিযোগ জমা দিন।</string>
+    <string name="admin_filter_empty">নির্বাচিত ফিল্টারে কোনো অভিযোগ নেই।</string>
+    <string name="label_change_status">স্ট্যাটাস আপডেট করুন</string>
+    <string name="btn_edit_details">বিবরণ সম্পাদনা</string>
+    <string name="dialog_edit_title">অভিযোগের বিবরণ সম্পাদনা</string>
+    <string name="btn_save">সংরক্ষণ</string>
+    <string name="dialog_delete_title">অভিযোগটি মুছবেন?</string>
+    <string name="dialog_delete_body">এই অভিযোগটি ক্লাউড সার্ভার থেকে স্থায়ীভাবে মুছে যাবে।</string>
+    <string name="btn_confirm_delete">হ্যাঁ, মুছুন</string>
+    <string name="btn_cancel">বাতিল</string>
+
+    <string name="menu_sign_out">সাইন আউট</string>
+    <string name="dialog_sign_out_title">সাইন আউট করবেন?</string>
+    <string name="dialog_sign_out_body">সাইন আউট করলে আবার অভিযোগ দেখতে ও জমা দিতে Google দিয়ে লগইন করতে হবে।</string>
+
+    <string name="status_review">পর্যালোচনাধীন</string>
+    <string name="status_action">ব্যবস্থা নেওয়া হচ্ছে</string>
+    <string name="status_done">সমাধান হয়েছে</string>
+
+    <string name="label_date_prefix">তারিখ:</string>
+    <string name="label_identity_prefix">পরিচয়:</string>
+    <string name="identity_hidden_value">গোপন</string>
+    <string name="identity_public_value">প্রকাশিত</string>
+    <string name="label_ward_prefix">ওয়ার্ড</string>
+    <string name="msg_id_copied">ট্র্যাকিং নম্বর কপি করা হয়েছে</string>
+    <string name="loading_cloud_data">সার্ভার থেকে তথ্য লোড হচ্ছে…</string>
+    <string name="error_load_title">তথ্য লোড করা যায়নি</string>
+    <string name="btn_retry">আবার চেষ্টা করুন</string>
+    <string name="cd_refresh">রিফ্রেশ করুন</string>
+    <string name="error_timeout_load">সার্ভার থেকে সাড়া পেতে বেশি সময় লাগছে। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="error_timeout_submit">সার্ভারে জমা হতে বেশি সময় লাগছে। দয়া করে আবার চেষ্টা করুন।</string>
+    <string name="error_permission_denied">ডাটাবেস অনুমতি পাওয়া যায়নি। দয়া করে আবার সাইন ইন করুন।</string>
+
+    <string name="cd_hero_banner">সবুজ গ্রামীণ ইউনিয়ন দৃশ্য</string>
+    <string name="cd_clear_search">সার্চ মুছুন</string>
+    <string name="cd_copy_tracking_id">ট্র্যাকিং নম্বর কপি করুন</string>
+    <string name="cd_delete_item">অভিযোগ মুছুন</string>
+    <string name="cd_edit_item">বিবরণ সম্পাদনা করুন</string>
+    <string name="cd_account_menu">অ্যাকাউন্ট মেনু</string>
+</resources>

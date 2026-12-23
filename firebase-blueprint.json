@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "Complaint": {
+      "title": "Complaint",
+      "description": "A citizen feedback or civic issue report submitted by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the authenticated user who submitted the complaint."
+        },
+        "ward": {
+          "type": "string",
+          "description": "Ward number in Bengali digits (১–৯).",
+          "enum": ["১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"]
+        },
+        "village": {
+          "type": "string",
+          "description": "Village or locality name (1-80 characters)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Civic issue category in Bengali."
+        },
+        "details": {
+          "type": "string",
+          "description": "Detailed description of the issue (1-1200 characters)."
+        },
+        "privacy": {
+          "type": "string",
+          "description": "Whether the reporter chose named or anonymous visibility.",
+          "enum": ["named", "anonymous"]
+        },
+        "reporterName": {
+          "type": "string",
+          "description": "Optional name when privacy is named (omitted if anonymous)."
+        },
+        "reporterPhone": {
+          "type": "string",
+          "description": "Optional phone number when privacy is named (omitted if anonymous)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Current resolution stage.",
+          "enum": ["পর্যালোচনাধীন", "ব্যবস্থা নেওয়া হচ্ছে", "সমাধান হয়েছে"]
+        },
+        "displayDate": {
+          "type": "string",
+          "description": "Formatted Bengali submission date."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation and updates."
+        }
+      },
+      "required": [
+        "userId",
+        "ward",
+        "village",
+        "category",
+        "details",
+        "privacy",
+        "status",
+        "displayDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile record for an authenticated citizen.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document path."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Optional display name from Google Sign-In."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional email address from Google Sign-In."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile photo URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation and updates."
+        }
+      },
+      "required": ["userId", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-managed document granting administrator privileges for a Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "boolean",
+          "description": "Whether this admin entry is active."
+        }
+      },
+      "required": ["active"]
+    }
+  },
+  "firestore": {
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Citizen complaints keyed by tracking ID (AU-XXXXXX). Isolated per user; admins can list, inspect, update status, and moderate all complaints."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles keyed by Firebase Auth UID."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Read-only admin allowlist documents managed exclusively outside the client SDK."
+    }
+  }
+}

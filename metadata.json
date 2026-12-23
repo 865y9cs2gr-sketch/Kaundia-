@@ -1,0 +1,6 @@
+{
+  "name": "আমাদের ইউনিয়ন",
+  "description": "Google সাইন-ইন ও Firebase ক্লাউড সার্ভারসহ নাগরিক সমস্যা জানানো, রিয়েল-টাইম ট্র্যাকিং এবং অ্যাডমিন ব্যবস্থাপনা অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

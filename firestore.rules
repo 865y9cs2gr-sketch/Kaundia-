@@ -1,0 +1,135 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core helper primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Verified email admin bootstrap (prevents spoofing via email_verified check) OR /admins/{uid} doc
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email_verified == true &&
+          request.auth.token.email is string &&
+          request.auth.token.email.lower() == 'tanimhayday@gmail.com') ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidComplaint(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.ward is string && data.ward in ['১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'] &&
+        data.village is string && data.village.size() >= 1 && data.village.size() <= 80 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+        data.details is string && data.details.size() >= 1 && data.details.size() <= 1200 &&
+        data.privacy is string && data.privacy in ['named', 'anonymous'] &&
+        data.status is string && data.status in ['পর্যালোচনাধীন', 'ব্যবস্থা নেওয়া হচ্ছে', 'সমাধান হয়েছে'] &&
+        data.displayDate is string && data.displayDate.size() >= 1 && data.displayDate.size() <= 20 &&
+        (!('reporterName' in data) || (data.reporterName is string && data.reporterName.size() <= 80)) &&
+        (!('reporterPhone' in data) || (data.reporterPhone is string && data.reporterPhone.size() <= 20));
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120)) &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 200)) &&
+        (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500));
+    }
+
+    // Citizen complaints collection (document ID is AU-XXXXXX tracking ID)
+    match /complaints/{complaintId} {
+      allow get: if isSignedIn() && isValidId(complaintId) && (
+        (resource != null && existing().userId == request.auth.uid) || isAdmin()
+      );
+
+      allow list: if isSignedIn() && (
+        existing().userId == request.auth.uid || isAdmin()
+      );
+
+      allow create: if isSignedIn() &&
+        isValidId(complaintId) &&
+        incoming().keys().hasAll(['userId', 'ward', 'village', 'category', 'details', 'privacy', 'status', 'displayDate', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'ward', 'village', 'category', 'details', 'privacy', 'reporterName', 'reporterPhone', 'status', 'displayDate', 'createdAt', 'updatedAt']) &&
+        isValidComplaint(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'পর্যালোচনাধীন' &&
+        incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+        incoming().updatedAt is timestamp && incoming().updatedAt <= request.time;
+
+      allow update: if isSignedIn() &&
+        isValidId(complaintId) &&
+        isValidComplaint(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+        (
+          // Admin action: update resolution status (allowed including terminal state corrections)
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+          // Owner action: refine details only while still under review (cannot alter status)
+          (existing().userId == request.auth.uid &&
+            existing().status == 'পর্যালোচনাধীন' &&
+            incoming().status == existing().status &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['details', 'updatedAt']))
+        );
+
+      allow delete: if isSignedIn() && isValidId(complaintId) && (
+        existing().userId == request.auth.uid || isAdmin()
+      );
+    }
+
+    // Private citizen profiles
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (
+        request.auth.uid == userId || isAdmin()
+      );
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        incoming().keys().hasAll(['userId', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'displayName', 'email', 'photoUrl', 'createdAt', 'updatedAt']) &&
+        isValidUserProfile(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+        incoming().updatedAt is timestamp && incoming().updatedAt <= request.time;
+
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        isValidUserProfile(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoUrl', 'updatedAt']);
+
+      allow delete: if false;
+    }
+
+    // Read-only admin membership records (prevents client-side privilege escalation)
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && (
+        request.auth.uid == adminUid || isAdmin()
+      );
+      allow list, create, update, delete: if false;
+    }
+  }
+}
